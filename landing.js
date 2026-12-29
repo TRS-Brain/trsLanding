@@ -31,6 +31,11 @@ if (!quieto) {
   z.addEventListener('pointermove', mover); z.addEventListener('pointerdown', mover); z.addEventListener('pointerleave', soltar); z.addEventListener('pointercancel', soltar);
 }
 
+/* Entrada: el logo pasa del medio de la pantalla a la barra a medida que se baja */
+const cab = $('#cab'), entrada = $('#entrada'), medir = () => { const k = entrada.offsetHeight ? Math.min(1, Math.max(0, 1 - scrollY / entrada.offsetHeight)).toFixed(4) : 0; cab.style.setProperty('--k', k); h1.style.setProperty('--k', k); };
+const ubicar = () => { const t = h1.getBoundingClientRect(), y = t.top - h1.closest('section').getBoundingClientRect().top, e = document.documentElement.style; e.setProperty('--tit', y + 'px'); e.setProperty('--ren', y + t.height / 2 + 'px'); medir(); };
+addEventListener('scroll', medir, { passive: true }); addEventListener('resize', ubicar); document.fonts?.ready.then(ubicar); ubicar();
+
 /* Tareas a mano */
 const hechas = new Set(), caja = $('#tareas');
 $('#rueda').innerHTML = [6, 5, 4, 3, 2, 1, 0].map(n => `<i>${n}</i>`).join('');

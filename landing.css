@@ -97,3 +97,17 @@ form{min-height:min(640px,100svh - 72px - 2*clamp(24px,4svh,56px));padding:clamp
 @media(max-width:1060px){.cabeza{flex-direction:column;align-items:flex-start}}
 @media(max-width:800px){#hacemos{padding-bottom:0}#servicios{flex:none;min-height:0}.fr{padding-inline:var(--lado)}.logos li{width:64vw;height:250px;display:grid;padding:22px 8px 14px;grid-template-rows:1fr auto;gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .ver{opacity:1;transform:none}}
+
+/* Entrada: el logo grande en el medio, que al bajar se achica y se mete en la barra.
+   --k va de 1 (arriba de todo) a 0. El logo y el título se mueven a la par, así nunca se pisan */
+/* --tit: dónde empieza el título en su parte; --ren: dónde termina "Menos tareas,". Los mide landing.js,
+   para que en la primera pantalla entre justo ese renglón y nunca quede cortado */
+:root{--tit:112px;--ren:304px;--entrada:calc(100svh - var(--ren));--alto:min(37svh,28vw)}
+#entrada{height:var(--entrada)}.js :is(header,h1){--k:1}h1 em{opacity:calc((.97 - var(--k,0))*3)}
+header .an{position:relative}.logo{position:absolute;z-index:1;width:max-content;left:50%;top:calc(15px + ((72px + var(--entrada) + var(--tit))/2 - var(--alto)/2 - 15px)*var(--k,0));transform:translateX(-50%)}
+.logo img{max-width:none;height:calc(42px + (var(--alto) - 42px)*var(--k,0))}header:has(#menu.on) .logo{--k:0}
+#abrir{margin-left:auto}
+@media(min-width:801px){#menu{width:100%}#menu .bot{margin-left:auto}}
+@media(min-width:801px) and (max-width:1060px){#abrir{display:block;font-weight:700;padding:12px 0}#menu{position:fixed;inset:72px 0 auto;background:var(--n);flex-direction:column;align-items:stretch;gap:4px;padding:10px var(--lado) 24px;font-size:20px;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .35s var(--c),visibility .35s}#menu.on{visibility:visible;clip-path:inset(0)}#menu .bot{margin:12px 0 0;min-height:54px}}
+@media(max-width:800px){:root{--alto:min(34svh,35vw)}}
+@media(prefers-reduced-motion:reduce){#entrada{display:none}.js :is(header,h1){--k:0}}
